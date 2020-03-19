@@ -12,7 +12,7 @@ Welcome to the triangulation wiki!
 Приходим к следующей задаче
 > Найти max по **a** минимума по **i,j (i<j)** выражений |(x[i]-x[j])+a*(y[i]-y[j])|
 
-> Это задача максимина: max(a,min((i,j), abs(x[i]+a*y[i]-x[j]-a*y[j])))
+> Это задача максимина: max(a,min((i,j): i<j, abs(x[i]+a*y[i]-x[j]-a*y[j])))
 
 Решение
 
