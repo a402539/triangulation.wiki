@@ -39,7 +39,7 @@ Welcome to the triangulation wiki!
                 };
             };
 ```
-2. Вычисляются "кандидаты" на оптимальность - пересечения галочек
+2. Вычисляются "кандидаты" на оптимальность - пересечения галочек (галочки обычно имеют две точки пересечения)
 ```javascript
             candidates = [];
             for (k=0; k<birds.length-1; k++) {
@@ -51,4 +51,24 @@ Welcome to the triangulation wiki!
                     if (v_ != -v) candidates.push(-(u+u_)/(v+v_));
                 };
             };
+```
+3. Выбор оптимального кандидата - гарантирующего максимум расстояния по x между точками
+```javascript
+            a_best = 0; dist_best = 0;
+            for (i=0; i<candidates.length; i++) {
+                a = candidates[i];
+                for (j=0; j<birds.length; j++){
+                    dist = birds[j][0]+a*birds[j][1];
+                    if (j==0) dist_min = dist;
+                    else {
+                        if (dist < dist_min) dist_min = dist;
+                    };
+                };
+                if (dist_min > dist_best){
+                    a_best = a;
+                    dist_best = dist_min;
+                    console.log('a_best',a_best,'dist_best',dist_best);
+                };
+            };
+            new_points = points.map(p=>new Point(p.x+a_best*p.y, p.y));
 ```
