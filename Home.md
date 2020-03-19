@@ -22,7 +22,8 @@ Welcome to the triangulation wiki!
 
 См [пример](https://a402539.github.io/triangulation/enlarge_x.html)
 
-Код
+### Код
+1. Формируются "галочки" - функции `(u,v) => abs(u+a*v)`
 ```javascript
             birds = [];
             for (i=0; i<points.length-1; i++) {
@@ -38,4 +39,3 @@ Welcome to the triangulation wiki!
                 };
             };
 ```
-Формируются "галочки" - функции `(u,v) => abs(u+a*v)`
