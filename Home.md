@@ -38,3 +38,4 @@ Welcome to the triangulation wiki!
                 };
             };
 ```
+Формируются "галочки" - функции `(u,v) => abs(u+a*v)`
