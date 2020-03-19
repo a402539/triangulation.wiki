@@ -23,7 +23,7 @@ Welcome to the triangulation wiki!
 См [пример](https://a402539.github.io/triangulation/enlarge_x.html)
 
 ### Код
-1. Формируются "галочки" - функции `(u,v) => abs(u+a*v)`
+1. Формируются "галочки" - функции `(u,v)(a) => abs(u+a*v)`
 ```javascript
             birds = [];
             for (i=0; i<points.length-1; i++) {
@@ -36,6 +36,19 @@ Welcome to the triangulation wiki!
                     else {
                         birds.push([-u,-v]);
                     };
+                };
+            };
+```
+2. Вычисляются "кандидаты" на оптимальность - пересечения галочек
+```javascript
+            candidates = [];
+            for (k=0; k<birds.length-1; k++) {
+                u = birds[k][0]; v = birds[k][1];
+                for (m=k+1; m<birds.length; m++) {
+                    u_ = birds[m][0]; v_ = birds[m][1];
+                    //abs(u+v*a)=abs(u_+v_*a)
+                    if (v_ != v) candidates.push(-(u-u_)/(v-v_));
+                    if (v_ != -v) candidates.push(-(u+u_)/(v+v_));
                 };
             };
 ```
